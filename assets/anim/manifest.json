@@ -1,0 +1,14 @@
+{
+  "muncher-classic-idle": 4,
+  "muncher-classic-munch": 4,
+  "muncher-classic-hurt": 4,
+  "muncher-classic-celebrate": 4,
+  "troggle-reggie-walk": 4,
+  "troggle-reggie-menace": 2,
+  "troggle-bashful-walk": 4,
+  "troggle-bashful-menace": 2,
+  "troggle-smartie-walk": 4,
+  "troggle-smartie-menace": 2,
+  "troggle-worker-walk": 4,
+  "troggle-worker-menace": 2
+}

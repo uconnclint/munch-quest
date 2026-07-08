@@ -1,0 +1,12 @@
+.git
+.gitignore
+.assetsignore
+.claude
+.wrangler
+node_modules
+wrangler.jsonc
+README.md
+CONTRACTS.md
+ART_PROMPTS.md
+SPRITE_PROMPTS.md
+.DS_Store
