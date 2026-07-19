@@ -4,12 +4,14 @@ import { loadAnimManifest } from './art.js';
 import * as save from './save.js';
 import { showTitle } from './screens.js';
 import { bump, checkAchievements } from './progress.js';
+import { setVoiceMuted } from './audio-vo.js';
 
 loadAnimManifest();
 
 const s = save.loadSave();
 setSfxMuted(!s.settings.sfx);
 setMusicMuted(!s.settings.music);
+setVoiceMuted(!s.settings.voice);
 
 bump('sessionsPlayed');
 checkAchievements();

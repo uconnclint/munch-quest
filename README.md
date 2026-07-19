@@ -35,7 +35,26 @@ python3 -m http.server 8347
 | 120 achievements, 12 unlockable Muncher skins, 14 titles | `js/achievements.js`, `js/progress.js` |
 | Art layer: generated PNG art + SVG fallback library | `js/art.js`, `js/art-svg.js`, `assets/` |
 | Chiptune sound + music, synthesized live (no audio files) | `js/audio.js` |
+| Spoken goal narration for K-2 (pre-recorded, local TTS) | `js/audio-vo.js`, `assets/vo/` |
+| Printable teacher guide + standards + lesson plans | `teacher-guide.html` |
 | Progress persistence (localStorage, per device) | `js/save.js` |
+
+## Read-aloud narration (K-2)
+
+Because Kindergarten–Grade 2 readers are still developing, the level goal is spoken
+aloud when a K/1/2 level starts, and a green speaker button on the rule banner replays
+it any time. Grades 3-4 read the goal themselves — no narration there. Toggle it in
+Settings ("Read Goals Aloud"). Audio is pre-recorded with a local text-to-speech voice
+(Kokoro), one clip per distinct K-2 rule plus win/try-again lines, stored as compressed
+`.m4a` in `assets/vo/`. At runtime the game slugifies the current rule and plays the
+matching clip; a missing clip silently falls back to on-screen text only.
+
+## Teacher guide
+
+`teacher-guide.html` is a self-contained, print-ready "Grown-Ups' Corner" — game
+overview, a full Connecticut Core (CCSS-M) standards-alignment table for all 26 topics,
+the Standards for Mathematical Practice it exercises, three ready-to-run lesson plans,
+conversation starters, and an assessment rubric. It's linked from the title screen.
 
 ## Standards alignment
 

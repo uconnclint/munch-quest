@@ -2,6 +2,7 @@
 import { generatePuzzle, GRADES } from './curriculum.js';
 import { sprite, animFrames } from './art.js';
 import { playSfx, startMusic } from './audio.js';
+import { speakRule, speakUi, stopVoice, isVoiceMuted } from './audio-vo.js';
 import * as save from './save.js';
 import { burstAt, rain } from './particles.js';
 import { stats, bump, setMinPositive, checkAchievements } from './progress.js';
@@ -32,6 +33,8 @@ export function startGame({ grade, topic, level, onExit, onWin, onLose }) {
   const puzzle = generatePuzzle(topic.id, level);
   const diff = difficulty(gradeIndex, level);
   const skin = save.loadSave().player.skin;
+  const narrate = ['K', '1', '2'].includes(grade.id);   // read the goal aloud for developing readers
+  const showSpeaker = narrate && !isVoiceMuted();        // hide the replay button when a grown-up muted narration
 
   // ---------- state ----------
   let state = 'countdown';            // countdown | play | paused | done
@@ -60,6 +63,7 @@ export function startGame({ grade, topic, level, onExit, onWin, onLose }) {
       <div class="game-hud">
         <button class="btn btn-icon hud-back" aria-label="Back to levels">${sprite('icon-back')}</button>
         <div class="rule-banner">
+          ${showSpeaker ? `<button class="rule-speak" aria-label="Hear the goal again">${sprite('icon-sound-on')}</button>` : ''}
           <div class="rule-label">Munch every tile that is…</div>
           <div class="rule-text"></div>
         </div>
@@ -187,6 +191,7 @@ export function startGame({ grade, topic, level, onExit, onWin, onLose }) {
         lastTs = performance.now();
         startMusic(level === 5 ? 'boss' : 'game');
         logicTimer = setInterval(tick, 100);
+        if (narrate) speakRule(puzzle.rule);   // read the goal aloud once play starts
       }, 650);
     }
   }, 750);
@@ -297,6 +302,7 @@ export function startGame({ grade, topic, level, onExit, onWin, onLose }) {
   screen.querySelector('.munch-btn').addEventListener('click', munch);
   screen.querySelector('.hud-back').addEventListener('click', () => { playSfx('ui-click'); quit(); });
   screen.querySelector('.hud-pause').addEventListener('click', () => { playSfx('ui-click'); togglePause(); });
+  screen.querySelector('.rule-speak')?.addEventListener('click', () => { if (state !== 'done') speakRule(puzzle.rule); });
 
   function visHandler() { if (document.hidden && state === 'play') togglePause(); }
   document.addEventListener('visibilitychange', visHandler);
@@ -501,6 +507,7 @@ export function startGame({ grade, topic, level, onExit, onWin, onLose }) {
     rain('win', 110);
 
     const starsEarned = starRating();
+    if (narrate) setTimeout(() => speakUi(starsEarned === 3 ? 'perfect' : 'win'), 700);
     const prev = save.getStars(topic.id, level);
     const s = stats();
     bump('levelsCompleted');
@@ -541,11 +548,13 @@ export function startGame({ grade, topic, level, onExit, onWin, onLose }) {
     stats().currentStreak = 0;
     save.persist();
     playSfx('game-over');
+    if (narrate) setTimeout(() => speakUi('gameover'), 500);
     checkAchievements();
     setTimeout(() => onLose(), 700);
   }
 
   function quit() {
+    stopVoice();
     destroy();
     onExit();
   }

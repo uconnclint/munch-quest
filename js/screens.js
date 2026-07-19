@@ -3,6 +3,7 @@ import { GRADES } from './curriculum.js';
 import { ACHIEVEMENTS, SKINS, TITLES } from './achievements.js';
 import { sprite } from './art.js';
 import { playSfx, startMusic, setSfxMuted, setMusicMuted } from './audio.js';
+import { setVoiceMuted } from './audio-vo.js';
 import * as save from './save.js';
 import { startGame } from './game.js';
 import { unlockedSkins, unlockedTitles, achievementById, stats } from './progress.js';
@@ -30,7 +31,11 @@ export function showTitle() {
         <button class="btn btn-gold t-trophy">${sprite('icon-trophy')} Trophy Room</button>
       </div>
       <div class="title-footer">
-        <span>Aligned to the Connecticut Core Standards for Mathematics · Grades K-4</span>
+        <a class="grownups-link" href="./teacher-guide.html" target="_blank" rel="noopener"
+           aria-label="Grown-Ups' Corner: teacher guide and standards (opens in a new tab)">
+          ${sprite('icon-book')}<span>Grown-Ups' Corner</span>
+        </a>
+        <span class="footer-standards">Aligned to the Connecticut Core Standards for Mathematics · Grades K-4</span>
         <button class="btn btn-icon t-settings" aria-label="Settings" style="width:38px;height:38px;">${sprite('icon-settings')}</button>
       </div>
     </div>`);
@@ -50,6 +55,7 @@ function showSettings() {
       <div class="modal-buttons" style="flex-direction:column;align-items:stretch;">
         <button class="btn s-sfx"></button>
         <button class="btn s-music"></button>
+        <button class="btn s-voice"></button>
         <button class="btn btn-coral s-reset">Erase All Progress</button>
         <button class="btn btn-lime s-close">${sprite('icon-check')} Done</button>
       </div>
@@ -57,9 +63,11 @@ function showSettings() {
   const o = overlay(modal, { dismissible: true });
   const sfxBtn = modal.querySelector('.s-sfx');
   const musBtn = modal.querySelector('.s-music');
+  const voiceBtn = modal.querySelector('.s-voice');
   const label = () => {
     sfxBtn.innerHTML = `${sprite(s.settings.sfx ? 'icon-sound-on' : 'icon-sound-off')} Sounds: ${s.settings.sfx ? 'On' : 'Off'}`;
     musBtn.innerHTML = `${sprite(s.settings.music ? 'icon-sound-on' : 'icon-sound-off')} Music: ${s.settings.music ? 'On' : 'Off'}`;
+    voiceBtn.innerHTML = `${sprite(s.settings.voice ? 'icon-sound-on' : 'icon-sound-off')} Read Goals Aloud (K-2): ${s.settings.voice ? 'On' : 'Off'}`;
   };
   label();
   sfxBtn.addEventListener('click', () => {
@@ -67,6 +75,9 @@ function showSettings() {
   });
   musBtn.addEventListener('click', () => {
     s.settings.music = !s.settings.music; setMusicMuted(!s.settings.music); save.persist(); playSfx('ui-click'); label();
+  });
+  voiceBtn.addEventListener('click', () => {
+    s.settings.voice = !s.settings.voice; setVoiceMuted(!s.settings.voice); save.persist(); playSfx('ui-click'); label();
   });
   modal.querySelector('.s-reset').addEventListener('click', () => {
     const confirmModal = el(`

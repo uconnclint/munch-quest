@@ -20,7 +20,7 @@ const DEFAULT_SAVE = () => ({
   unlocked: {},              // { [achievementId]: timestampMs }
   seenAchievements: {},      // ids the player has viewed in trophy room
   stats: DEFAULT_STATS(),
-  settings: { sfx: true, music: true },
+  settings: { sfx: true, music: true, voice: true },
 });
 
 let cache = null;

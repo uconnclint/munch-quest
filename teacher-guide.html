@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Munch Quest — Grown-Ups' Corner (Teacher Guide &amp; Standards)</title>
+<style>
+  :root {
+    --ink: #1f2547;
+    --ink-soft: #55608c;
+    --paper: #fbf7ee;
+    --card: #ffffff;
+    --line: #e4ddca;
+    --lime: #5aa000;
+    --lime-soft: #eaf6d6;
+    --gold: #e8a200;
+    --gold-soft: #fdf1d3;
+    --navy: #26306a;
+    --coral: #d63a58;
+    --cyan: #1d92c4;
+    --purple: #7a3fd0;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.55;
+    font-size: 16px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 28px 22px 80px; }
+
+  header.hero {
+    background: linear-gradient(135deg, #26306a, #3a2f6e);
+    color: #fff6e5;
+    border-radius: 22px;
+    padding: 30px 34px;
+    box-shadow: 0 10px 30px rgba(31,37,71,0.18);
+  }
+  header.hero .kicker {
+    text-transform: uppercase; letter-spacing: 2px; font-size: 12.5px;
+    font-weight: 800; color: #ffd36b; margin: 0 0 6px;
+  }
+  header.hero h1 { margin: 0 0 8px; font-size: 32px; line-height: 1.1; }
+  header.hero p { margin: 0; color: #d7dbf5; font-size: 15.5px; max-width: 70ch; }
+  .badges { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+    color: #fff6e5; border-radius: 999px; padding: 5px 13px; font-size: 12.5px; font-weight: 700;
+  }
+
+  nav.toc {
+    margin: 22px 0 6px; padding: 14px 18px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
+  }
+  nav.toc strong { color: var(--ink-soft); font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+  nav.toc a { color: var(--navy); text-decoration: none; font-weight: 700; font-size: 14px; }
+  nav.toc a:hover { text-decoration: underline; }
+
+  section { margin-top: 30px; }
+  h2 {
+    font-size: 23px; margin: 0 0 4px; color: var(--navy);
+    display: flex; align-items: center; gap: 10px;
+  }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 9px; flex: none;
+    background: var(--lime); color: #fff; font-size: 16px; font-weight: 800;
+  }
+  .section-lead { color: var(--ink-soft); margin: 2px 0 16px; max-width: 78ch; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 18px 20px; box-shadow: 0 3px 12px rgba(31,37,71,0.05);
+  }
+  .card + .card { margin-top: 14px; }
+
+  .mech { display: grid; grid-template-columns: 170px 1fr; gap: 4px 18px; padding: 12px 6px; border-bottom: 1px dashed var(--line); }
+  .mech:last-child { border-bottom: 0; }
+  .mech .name { font-weight: 800; color: var(--navy); }
+  .mech .desc { color: var(--ink); margin: 0; }
+  .mech .desc em { color: var(--lime); font-style: normal; font-weight: 700; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14.5px; }
+  caption { text-align: left; font-weight: 800; color: var(--navy); padding: 14px 2px 6px; font-size: 16px; }
+  th, td { text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--lime-soft); color: #33560a; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.6px; }
+  td.code { font-family: "SF Mono", "Consolas", monospace; font-weight: 700; color: var(--navy); white-space: nowrap; }
+  tbody tr:nth-child(even) td { background: #fcfaf3; }
+
+  .lesson { border-left: 5px solid var(--gold); }
+  .lesson h3 { margin: 0 0 2px; font-size: 19px; color: var(--navy); }
+  .lesson .meta { color: var(--ink-soft); font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+  .lesson h4 { margin: 14px 0 5px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--lime); }
+  .lesson ol, .lesson ul { margin: 4px 0; padding-left: 22px; }
+  .lesson li { margin: 4px 0; }
+  .tool { background: var(--gold-soft); border-radius: 5px; padding: 1px 6px; font-weight: 700; color: #7a5600; white-space: nowrap; }
+  .vocab { display: flex; flex-wrap: wrap; gap: 6px; }
+  .vocab span { background: #eef1fb; border: 1px solid #dfe4f7; color: var(--navy); border-radius: 8px; padding: 3px 9px; font-size: 13px; font-weight: 700; }
+
+  .starters li { margin: 7px 0; }
+  .starters li::marker { content: "“"; color: var(--gold); font-weight: 800; }
+
+  .rubric th { background: var(--navy); color: #fff6e5; }
+  .rubric td:first-child { font-weight: 800; color: var(--navy); white-space: nowrap; }
+
+  .callout {
+    background: var(--lime-soft); border: 1px solid #cfe6a8; border-radius: 14px;
+    padding: 14px 18px; margin-top: 14px; color: #33560a;
+  }
+  .callout strong { color: #2c4a08; }
+
+  footer.foot { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 13px; }
+
+  .print-btn {
+    position: fixed; right: 18px; bottom: 18px;
+    background: var(--lime); color: #fff; border: 0; border-radius: 999px;
+    padding: 12px 22px; font-size: 15px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(90,160,0,0.4);
+  }
+  .print-btn:hover { filter: brightness(1.05); }
+
+  @media (max-width: 620px) {
+    .mech { grid-template-columns: 1fr; gap: 2px; }
+    header.hero h1 { font-size: 26px; }
+  }
+  @media print {
+    :root { --paper: #fff; }
+    body { font-size: 12px; }
+    .wrap { max-width: 100%; padding: 0; }
+    .print-btn, nav.toc { display: none; }
+    header.hero { box-shadow: none; border: 1px solid #ccc; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    section { page-break-inside: avoid; }
+    .lesson, .card, table { page-break-inside: avoid; }
+    th, .rubric th, header.hero, .pill, .callout { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    a { color: var(--navy); text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="kicker">Grown-Ups' Corner · Teacher &amp; Family Guide</p>
+    <h1>Munch Quest</h1>
+    <p>A friendly, arcade-style math game for Kindergarten through Grade&nbsp;4. Children steer a hungry
+      Muncher around a grid and gobble only the numbers, shapes, or amounts that fit each level's rule —
+      building number sense, fluency, and math vocabulary while dodging goofy Troggles. This guide maps the
+      game to the Connecticut Core Standards for Mathematics (the Common Core State Standards, adopted verbatim
+      by Connecticut) and gives you ready-to-run lessons.</p>
+    <div class="badges">
+      <span class="pill">Grades K–4</span>
+      <span class="pill">Mathematics</span>
+      <span class="pill">26 skill topics · 5 levels each</span>
+      <span class="pill">iPad &amp; Chromebook</span>
+      <span class="pill">No login · progress saved on the device</span>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <strong>Jump to</strong>
+    <a href="#overview">Overview</a>
+    <a href="#standards">Standards</a>
+    <a href="#practices">Math Practices</a>
+    <a href="#lessons">Lesson Plans</a>
+    <a href="#talk">Conversation Starters</a>
+    <a href="#rubric">Assessment Rubric</a>
+  </nav>
+
+  <!-- 1. OVERVIEW -->
+  <section id="overview">
+    <h2><span class="num">1</span> How the Game Works</h2>
+    <p class="section-lead">Every mechanic below is something a child actually does in Munch Quest. Use the
+      bold in-game names when you talk students through it.</p>
+    <div class="card">
+      <div class="mech">
+        <div class="name">Grade &amp; Topic map</div>
+        <p class="desc">From the title screen, <em>Play!</em> opens a grade picker (K, 1, 2, 3, 4). Each grade holds
+          4–6 <em>Topics</em> (e.g. "Times Table Feast," "Fraction Frenzy"), and each topic has 5 numbered levels
+          that unlock in order. Pick the grade and skill you want a child to practice.</p>
+      </div>
+      <div class="mech">
+        <div class="name">Standards chip</div>
+        <p class="desc">Every topic card shows a blue chip with its official standard code (e.g. <em>3.OA.C.7</em>).
+          Hover or tap it to read the full standard — handy for lesson planning and for showing families exactly
+          what a level teaches.</p>
+      </div>
+      <div class="mech">
+        <div class="name">The rule banner</div>
+        <p class="desc">The gold bar at the top of every level states the goal: "Munch every tile that is…
+          <em>Multiples of 3</em>." This is the one thing a child must understand to play. A short hint sits below
+          the grid.</p>
+      </div>
+      <div class="mech">
+        <div class="name">Read Goals Aloud (K–2)</div>
+        <p class="desc">For Kindergarten, Grade 1, and Grade 2 — where reading is still developing — the goal is
+          <em>spoken aloud</em> when the level starts, and a green speaker button on the rule banner replays it any
+          time. Toggle it in Settings. Older grades read the goal themselves.</p>
+      </div>
+      <div class="mech">
+        <div class="name">Move &amp; Munch</div>
+        <p class="desc">The Muncher walks a 6×5 grid. On a touchscreen a child taps a tile to walk there; with a
+          keyboard they use the arrow keys or WASD and press Space to munch. Munching a <em>correct</em> tile clears
+          it; munching a wrong one costs a heart.</p>
+      </div>
+      <div class="mech">
+        <div class="name">Hearts</div>
+        <p class="desc">Three hearts per level. A wrong munch or bumping a Troggle costs one. Losing all three ends
+          the level with an encouraging "try again" — mistakes are safe and low-stakes.</p>
+      </div>
+      <div class="mech">
+        <div class="name">Troggles</div>
+        <p class="desc">Four cartoon creatures roam the grid: <em>Reggie</em> stomps in straight lines, <em>Bashful</em>
+          wanders shyly, <em>Smartie</em> chases the Muncher, and <em>Worker</em> changes a tile's value. They add
+          gentle time pressure; Kindergarten Level 1 has none.</p>
+      </div>
+      <div class="mech">
+        <div class="name">Stars &amp; streaks</div>
+        <p class="desc">Clearing every correct tile finishes the level with 1–3 stars (3 stars = no mistakes and no
+          hearts lost). Munching correctly several times in a row lights a streak flame for bonus points —
+          rewarding accuracy, not speed alone.</p>
+      </div>
+      <div class="mech">
+        <div class="name">Trophy Room</div>
+        <p class="desc">A collection screen with 120 <em>badges</em>, 12 unlockable Muncher <em>skins</em>, 14
+          <em>titles</em>, and a personal <em>stats</em> page. This is the long-term motivation — kids return to
+          earn the next badge and a new look for their Muncher.</p>
+      </div>
+      <div class="mech">
+        <div class="name">Settings</div>
+        <p class="desc">Toggle sound effects, music, and Read Goals Aloud independently, or erase all progress.
+          Progress (stars, badges, skins) is saved per device in the browser — no account needed.</p>
+      </div>
+    </div>
+    <div class="callout"><strong>Classroom note:</strong> because progress lives on each device/browser, a shared
+      iPad keeps one shared trophy collection. For individual tracking, have students play on their own device or
+      log the stars they earn on paper.</div>
+  </section>
+
+  <!-- 2. STANDARDS -->
+  <section id="standards">
+    <h2><span class="num">2</span> Standards Alignment</h2>
+    <p class="section-lead">Munch Quest is built directly on the Connecticut Core Standards for Mathematics
+      (Common Core State Standards for Mathematics, adopted verbatim by Connecticut). Each topic below targets one
+      standard; codes and titles are quoted from the standards themselves. Every "How the game addresses it" ties
+      to a real level.</p>
+
+    <table>
+      <caption>Kindergarten – Grade 2 (early number sense, operations, place value, measurement, geometry)</caption>
+      <thead>
+        <tr><th>Code</th><th>Standard (abbreviated)</th><th>In-game topic &amp; how it's addressed</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="code">K.CC.B.4</td><td>Understand the relationship between numbers and quantities; connect counting to cardinality.</td><td><b>Munchy Counting</b> — munch tiles whose dot-count matches the target number, connecting a spoken/written number to a quantity.</td></tr>
+        <tr><td class="code">K.CC.C.6</td><td>Identify whether the number of objects in one group is greater than, less than, or equal to another.</td><td><b>More or Less</b> — munch numbers that are "more than" or "less than" a target.</td></tr>
+        <tr><td class="code">K.OA.A.5</td><td>Fluently add and subtract within 5.</td><td><b>Add &amp; Take Away</b> — munch expression tiles that make the target sum or difference within 5.</td></tr>
+        <tr><td class="code">K.NBT.A.1</td><td>Compose and decompose numbers 11–19 into ten ones and some further ones.</td><td><b>Teen Number Snacks</b> — munch "ten and ___" tiles that build the teen number shown.</td></tr>
+        <tr><td class="code">K.G.A.2</td><td>Correctly name shapes regardless of orientation or size.</td><td><b>Shape Sorter</b> — munch the flat/solid/round shapes named in the rule.</td></tr>
+        <tr><td class="code">1.OA.C.6</td><td>Add and subtract within 20, with fluency within 10.</td><td><b>Sum Snacks</b> and <b>Take-Away Time</b> — munch addition/subtraction tiles that reach the target within 20.</td></tr>
+        <tr><td class="code">1.NBT.B.2</td><td>Understand that the two digits of a two-digit number represent tens and ones.</td><td><b>Tens Detective</b> — munch numbers with a given tens digit.</td></tr>
+        <tr><td class="code">1.MD.A.2</td><td>Express the length of an object as a whole number of same-size units.</td><td><b>Long or Short</b> — munch lengths longer/shorter than the target in centimeters.</td></tr>
+        <tr><td class="code">1.G.A.2</td><td>Compose 2-D and 3-D shapes to make composite shapes.</td><td><b>Shape Builder</b> — sort and munch shapes by kind.</td></tr>
+        <tr><td class="code">2.OA.B.2</td><td>Fluently add and subtract within 20 using mental strategies.</td><td><b>Number Blends</b> — munch tiles that equal the target within 20.</td></tr>
+        <tr><td class="code">2.OA.C.3</td><td>Determine whether a group (up to 20) is odd or even.</td><td><b>Even Odd Chomp</b> — munch only the even (or only the odd) numbers.</td></tr>
+        <tr><td class="code">2.NBT.A.1</td><td>Understand the three digits of a three-digit number as hundreds, tens, and ones.</td><td><b>Place Value Pro</b> — munch numbers with a given hundreds/tens/ones digit.</td></tr>
+        <tr><td class="code">2.NBT.A.2</td><td>Count within 1000; skip-count by 5s, 10s, and 100s.</td><td><b>Skip Count Snack</b> — munch the numbers you land on when skip-counting.</td></tr>
+        <tr><td class="code">2.MD.C.8</td><td>Solve word problems involving dollars, quarters, dimes, nickels, and pennies.</td><td><b>Coin Muncher</b> — munch the tiles showing real coin amounts in cents.</td></tr>
+        <tr><td class="code">2.G.A.1</td><td>Recognize and draw shapes with specified attributes (given number of sides/angles).</td><td><b>Shape Attributes</b> — munch shapes that match a stated attribute (e.g. four sides, has corners).</td></tr>
+      </tbody>
+    </table>
+
+    <table>
+      <caption>Grade 3 – Grade 4 (multiplication, division, place value, fractions, measurement)</caption>
+      <thead>
+        <tr><th>Code</th><th>Standard (abbreviated)</th><th>In-game topic &amp; how it's addressed</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="code">3.OA.C.7</td><td>Fluently multiply and divide within 100; know products of one-digit numbers from memory.</td><td><b>Times Table Feast</b> — munch multiplication tiles equal to the target product.</td></tr>
+        <tr><td class="code">3.OA.A.3</td><td>Use multiplication and division within 100 to solve equal-group and array problems.</td><td><b>Divide &amp; Devour</b> — munch division tiles that equal the target quotient.</td></tr>
+        <tr><td class="code">3.NBT.A.1</td><td>Use place value to round whole numbers to the nearest 10 or 100.</td><td><b>Rounding Rush</b> — munch numbers that round to the stated value.</td></tr>
+        <tr><td class="code">3.NF.A.3</td><td>Explain equivalence of fractions and compare fractions by reasoning about size.</td><td><b>Fraction Frenzy</b> — munch fractions equal to the target fraction.</td></tr>
+        <tr><td class="code">3.MD.C.7</td><td>Relate area to multiplication and addition.</td><td><b>Area Attack</b> — munch length×width tiles that equal the target area.</td></tr>
+        <tr><td class="code">4.OA.B.4</td><td>Find factor pairs 1–100; recognize multiples; identify prime vs. composite.</td><td><b>Factor Feast</b> — munch factors, multiples, or primes as the rule specifies.</td></tr>
+        <tr><td class="code">4.NBT.A.2</td><td>Read, write, and compare multi-digit whole numbers using &gt;, =, &lt;.</td><td><b>Big Number Battle</b> — munch multi-digit numbers that compare correctly to the target.</td></tr>
+        <tr><td class="code">4.NBT.B.5</td><td>Multiply up to four digits by one digit, and two two-digit numbers.</td><td><b>Mega Multiply</b> — munch larger multiplication tiles that equal the target product.</td></tr>
+        <tr><td class="code">4.NF.A.1</td><td>Recognize and generate equivalent fractions.</td><td><b>Equal Fractions</b> — munch fractions equivalent to the target.</td></tr>
+        <tr><td class="code">4.MD.A.1</td><td>Know relative sizes of measurement units within one system (km/m/cm; kg/g; hr/min/sec).</td><td><b>Measure Up</b> — munch measurements that match the target unit relationship.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- BONUS: Math Practices -->
+  <section id="practices">
+    <h2><span class="num">★</span> Bonus: Standards for Mathematical Practice</h2>
+    <p class="section-lead">Beyond specific content, the game's format exercises several of the eight Standards for
+      Mathematical Practice (the habits of mind that run through every grade of the Common Core).</p>
+    <table>
+      <thead><tr><th>Practice</th><th>Title</th><th>How the game builds it</th></tr></thead>
+      <tbody>
+        <tr><td class="code">MP1</td><td>Make sense of problems and persevere in solving them.</td><td>Three hearts and instant retry make it safe to keep trying; children re-read the rule and adjust after a wrong munch.</td></tr>
+        <tr><td class="code">MP6</td><td>Attend to precision.</td><td>Only the tiles that <em>exactly</em> match the rule are safe to munch; near-miss distractors punish careless choices, rewarding careful checking.</td></tr>
+        <tr><td class="code">MP7</td><td>Look for and make use of structure.</td><td>Rules like "multiples," "even/odd," and place-value digits push students to see patterns rather than compute one tile at a time.</td></tr>
+        <tr><td class="code">MP8</td><td>Look for and express regularity in repeated reasoning.</td><td>Skip-counting and times-table levels reward spotting the repeating pattern and applying it across the whole grid.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 3. LESSON PLANS -->
+  <section id="lessons">
+    <h2><span class="num">3</span> Ready-to-Run Lesson Plans</h2>
+    <p class="section-lead">Three short lessons spanning the grade band. Each pairs a quick warm-up with guided game
+      play and a talk-about close. Tools students use are <span class="tool">highlighted</span>.</p>
+
+    <div class="card lesson">
+      <h3>Lesson A · Counting &amp; Comparing (Grades K–1, ~20 min)</h3>
+      <div class="meta">Standards: K.CC.B.4, K.CC.C.6, 1.OA.C.6</div>
+      <h4>Objective</h4>
+      <p>Students match quantities to numbers and identify "more than / less than," then reach a target sum.</p>
+      <h4>Vocabulary</h4>
+      <div class="vocab"><span>count</span><span>more than</span><span>less than</span><span>equal</span><span>add up to</span></div>
+      <h4>Steps</h4>
+      <ol>
+        <li>Warm-up (4 min): hold up finger amounts; class calls out the count. Ask "show me <em>more than</em> three."</li>
+        <li>Open Munch Quest → <span class="tool">Play!</span> → <span class="tool">Kindergarten</span> → <span class="tool">Munchy Counting</span>, Level 1. Turn on <span class="tool">Read Goals Aloud</span> so the goal is spoken.</li>
+        <li>Play one level together on a projector. Press the <span class="tool">speaker button</span> to re-hear the goal; count the dots aloud before each munch.</li>
+        <li>Switch to <span class="tool">More or Less</span>. Before munching, students thumbs-up/thumbs-down whether a number is "more than" the target.</li>
+        <li>Finish on Grade 1 → <span class="tool">Sum Snacks</span> Level 1: find two-part tiles that "add up to" the target. Celebrate the <span class="tool">stars</span> earned.</li>
+      </ol>
+      <h4>Discussion</h4>
+      <ul>
+        <li>How did you know a tile had the right amount without munching it first?</li>
+        <li>What does "more than 5" mean? Show me a number that is <em>not</em> more than 5.</li>
+        <li>Which sums surprised you — did any two different tiles make the same number?</li>
+      </ul>
+    </div>
+
+    <div class="card lesson">
+      <h3>Lesson B · Even, Odd &amp; Times Tables (Grades 2–3, ~25 min)</h3>
+      <div class="meta">Standards: 2.OA.C.3, 2.NBT.A.2, 3.OA.C.7</div>
+      <h4>Objective</h4>
+      <p>Students classify numbers as even/odd, skip-count, and build multiplication fluency within 100.</p>
+      <h4>Vocabulary</h4>
+      <div class="vocab"><span>even</span><span>odd</span><span>skip count</span><span>multiple</span><span>product</span><span>factor</span></div>
+      <h4>Steps</h4>
+      <ol>
+        <li>Warm-up (5 min): count by 5s to 50 as a class; clap on each multiple of 10.</li>
+        <li>Grade 2 → <span class="tool">Even Odd Chomp</span>: read the <span class="tool">rule banner</span> together, then students munch only evens. Discuss the 0-2-4-6-8 ending pattern from the <span class="tool">hint</span>.</li>
+        <li>Grade 2 → <span class="tool">Skip Count Snack</span>: predict the next number in the count before munching it.</li>
+        <li>Grade 3 → <span class="tool">Times Table Feast</span> Level 1: students munch tiles equal to the target <em>product</em> (e.g. all tiles equal to 12). Watch the <span class="tool">Troggles</span> — pause and plan a safe path.</li>
+        <li>Challenge: earn a 3-<span class="tool">star</span> run (no mistakes) and check the new badge in the <span class="tool">Trophy Room</span>.</li>
+      </ol>
+      <h4>Discussion</h4>
+      <ul>
+        <li>How can you tell a number is even just by looking at it?</li>
+        <li>When you skip-count by 5s, what do all the numbers have in common?</li>
+        <li>You munched 3×4 and 2×6 for "equals 12." Why do different facts give the same product?</li>
+      </ul>
+    </div>
+
+    <div class="card lesson">
+      <h3>Lesson C · Fractions &amp; Factors (Grades 3–4, ~30 min)</h3>
+      <div class="meta">Standards: 3.NF.A.3, 4.OA.B.4, 4.NF.A.1</div>
+      <h4>Objective</h4>
+      <p>Students identify equivalent fractions and reason about factors, multiples, and primes.</p>
+      <h4>Vocabulary</h4>
+      <div class="vocab"><span>numerator</span><span>denominator</span><span>equivalent</span><span>factor</span><span>multiple</span><span>prime</span><span>composite</span></div>
+      <h4>Steps</h4>
+      <ol>
+        <li>Warm-up (5 min): fold paper strips to show that 1/2 = 2/4 = 3/6. Record the pattern.</li>
+        <li>Grade 3 → <span class="tool">Fraction Frenzy</span>: munch fractions equal to the target (e.g. all tiles equal to 1/2). Tie each munch back to the paper strips.</li>
+        <li>Grade 4 → <span class="tool">Equal Fractions</span>: raise the challenge with larger equivalents; students justify one munch aloud before pressing.</li>
+        <li>Grade 4 → <span class="tool">Factor Feast</span>: rotate through rules for factors, multiples, and primes. Students explain why a Troggle-changed tile (from the <span class="tool">Worker</span>) is now safe or unsafe.</li>
+        <li>Close by comparing <span class="tool">stats</span>: total correct munches and best streak.</li>
+      </ol>
+      <h4>Discussion</h4>
+      <ul>
+        <li>How do you know 3/6 is the same amount as 1/2 without a picture?</li>
+        <li>What makes a number prime? Give one prime and one composite you munched.</li>
+        <li>The Worker Troggle changed a tile — how did you re-check whether to munch it?</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. CONVERSATION STARTERS -->
+  <section id="talk">
+    <h2><span class="num">4</span> Conversation Starters</h2>
+    <p class="section-lead">Quick prompts for talking with a child about their play — at school pickup or the kitchen
+      table. They turn "I played a game" into math reasoning.</p>
+    <div class="card">
+      <ul class="starters">
+        <li>What was the rule this time, and how did you decide which tiles were safe?</li>
+        <li>Show me a tile you did <em>not</em> munch — how did you know it was wrong?</li>
+        <li>Which Troggle is trickiest, and how do you get around it?</li>
+        <li>You got two stars — what would you do differently to earn the third?</li>
+        <li>Teach me your fastest way to spot a multiple (or an even number, or an equal fraction).</li>
+        <li>Which badge are you closest to earning next? What do you have to do?</li>
+        <li>Was any level too easy or too hard? Which grade should you try next?</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. RUBRIC -->
+  <section id="rubric">
+    <h2><span class="num">5</span> Capstone Task &amp; Assessment Rubric</h2>
+    <p class="section-lead"><strong>"Design Your Own Munch Rule."</strong> Away from the screen, each student invents a
+      rule (like the ones in the game), writes 10 number/shape cards, marks which their Muncher should eat, and
+      leads a partner through it. This shows whether they can generalize a rule — the heart of the math, not just
+      button-pushing.</p>
+    <table class="rubric">
+      <thead><tr><th>Criteria</th><th>1 — Emerging</th><th>2 — Proficient</th><th>3 — Mastery</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Clarity of rule</td>
+          <td>Rule is vague or changes mid-game.</td>
+          <td>Rule is clear and stated like a game goal ("Munch every…").</td>
+          <td>Rule is precise and names the math idea (multiple, even, equivalent, etc.).</td>
+        </tr>
+        <tr>
+          <td>Correct sorting</td>
+          <td>Several cards mis-marked as eat / don't-eat.</td>
+          <td>Most cards correctly marked; can fix errors when asked.</td>
+          <td>All cards correct, including tricky near-misses that could fool a player.</td>
+        </tr>
+        <tr>
+          <td>Reasoning</td>
+          <td>"Because it looks right"; no strategy given.</td>
+          <td>Explains the rule for most cards using math words.</td>
+          <td>Explains a general strategy that works for <em>any</em> card, not just these.</td>
+        </tr>
+        <tr>
+          <td>Leading a partner</td>
+          <td>Needs heavy help to run the round.</td>
+          <td>Runs the round and confirms partner's munches.</td>
+          <td>Runs it, gives hints like the game, and adjusts difficulty for the partner.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout"><strong>Extension:</strong> have students match their invented rule to a standards chip in
+      the game — "My 'munch every multiple of 4' rule is like Grade 4 Factor Feast (4.OA.B.4)." Connecting their
+      own idea to a standard is strong evidence of mastery.</div>
+  </section>
+
+  <footer class="foot">
+    <p>Munch Quest · Grown-Ups' Corner. Standards quoted from the Connecticut Core Standards for Mathematics
+      (Common Core State Standards for Mathematics). This guide is designed to print cleanly on standard letter
+      paper — use the Print button or your browser's Print command.</p>
+  </footer>
+
+</div>
+<button class="print-btn" onclick="window.print()">Print this guide</button>
+</body>
+</html>
