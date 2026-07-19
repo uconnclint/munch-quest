@@ -111,15 +111,20 @@ function multiply(level) {
   const cands = [...map.entries()].filter(([, set]) => set.size >= 2).map(([p]) => p);
   const N = pick(cands);
   const correct = [...map.get(N)];
+  correct.push(String(N)); // bare-value equivalent
+  for (let d = 2; d <= 9; d++) { const n = N * d; const s = n + '÷' + d; if (n <= 9999 && s.length <= 7) correct.push(s); } // division equivalents
   const wrong = [];
-  for (const s of correct) {
+  for (const s of [...map.get(N)]) {
     const [a, b] = s.split('×').map(Number);
     if (a % 10 === 0) wrong.push((a / 10) + '×' + b); // dropped-zero place-value trap
     if (b % 10 === 0) wrong.push(a + '×' + (b / 10));
     wrong.push(a + '+' + b); // added-instead trap
   }
   const near = Math.max(3, Math.round(N * 0.08));
-  for (const [p, set] of map) if (p !== N && Math.abs(p - N) <= near) wrong.push(...set);
+  for (const [p, set] of map) if (p !== N && Math.abs(p - N) <= near) {
+    wrong.push(...set);
+    for (let d = 2; d <= 9; d++) { const n = p * d; const s = n + '÷' + d; if (n <= 9999 && s.length <= 7) wrong.push(s); } // near-miss quotients
+  }
   return puzzle('Equals ' + N, 'Multiply the numbers.', uniq(correct), uniq(wrong));
 }
 

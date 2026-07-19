@@ -30,10 +30,15 @@ const GRADE_KEYS = ['K', '1', '2', '3', '4'];
 export const ACHIEVEMENTS = [];
 
 function add(a) {
-  ACHIEVEMENTS.push({
-    secret: false,
-    ...a,
-  });
+  const entry = { secret: false, ...a };
+  // Every achievement exposes progress(stats) -> 0..1 for the trophy room's
+  // "Almost There" grouping. Threshold ladders supply a real fraction; the rest
+  // default to 0/1 from their own check.
+  if (typeof entry.progress !== 'function') {
+    const chk = entry.check;
+    entry.progress = (s) => (chk(s) ? 1 : 0);
+  }
+  ACHIEVEMENTS.push(entry);
 }
 
 // A rising ladder over a single numeric stat. Every threshold is > 0, so a
@@ -50,6 +55,7 @@ function ladder(category, defaultIcon, get, rows) {
       category,
       secret: !!r.secret,
       check: (s) => get(s) >= need,
+      progress: (s) => (need > 0 ? Math.min(1, get(s) / need) : 0),
     });
   }
 }

@@ -60,7 +60,8 @@ function addSub(level) {
     for (let c = m + 1; c <= 20; c++) { const d = c - m; if (d >= 1) out.push(c + '-' + d); }
     return out;
   };
-  const correct = forms(N);
+  const correct = forms(N); // forms() already mixes + and -
+  if (level >= 3) correct.push(String(N)); // bare-value equivalent
   const offs = level <= 2 ? [1, 2, 3] : [1, 2];
   const wrong = [];
   for (const k of offs) for (const m of [N - k, N + k]) if (m >= 2) wrong.push(...forms(m));

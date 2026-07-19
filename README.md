@@ -39,6 +39,23 @@ python3 -m http.server 8347
 | Printable teacher guide + standards + lesson plans | `teacher-guide.html` |
 | Progress persistence (localStorage, per device) | `js/save.js` |
 
+## Classroom & learning aids
+
+- **Interactive tutorial** — a guided "How to Play" (move, munch, wrong-tile/hearts,
+  Troggles, 3-star goal) plays automatically on the first launch and any time from the
+  title screen's *How to Play* button. Source: `js/tutorial.js`.
+- **Pre-level preview** — each level opens with a "Get Ready" card showing the learning
+  goal, the standard, the Troggle difficulty, and a control reminder.
+- **Relaxed Mode** (Settings) — turns Troggles off game-wide so teachers can separate
+  math practice from arcade pressure.
+- **Route preview** — on touch, tapping a tile whose path runs next to a Troggle previews
+  the route with red danger cells and waits for a confirm tap; safe routes still go in one tap.
+- **Clear feedback** — a wrong munch shows why (e.g. `3+4 = 7`) right on the tile, and the
+  results screen spells out the star thresholds (3 = no mistakes, 2 = one slip, 1 = finished).
+- **Gentle ramp** — shorter beginner rounds for the youngest levels, a softened Grade 3
+  Level 1, and a Trophy Room that groups badges into Almost There / Earned / Locked with
+  progress bars.
+
 ## Read-aloud narration (K-2)
 
 Because Kindergarten–Grade 2 readers are still developing, the level goal is spoken

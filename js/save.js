@@ -20,7 +20,8 @@ const DEFAULT_SAVE = () => ({
   unlocked: {},              // { [achievementId]: timestampMs }
   seenAchievements: {},      // ids the player has viewed in trophy room
   stats: DEFAULT_STATS(),
-  settings: { sfx: true, music: true, voice: true },
+  settings: { sfx: true, music: true, voice: true, relaxed: false },
+  flags: { tutorialSeen: false },
 });
 
 let cache = null;
@@ -46,6 +47,7 @@ export function loadSave() {
           byGrade: { ...(parsed.stats?.byGrade || {}) },
           byCategoryMunches: { ...(parsed.stats?.byCategoryMunches || {}) } },
         settings: { ...base.settings, ...parsed.settings },
+        flags: { ...base.flags, ...parsed.flags },
         stars: parsed.stars || {},
         unlocked: parsed.unlocked || {},
         seenAchievements: parsed.seenAchievements || {},

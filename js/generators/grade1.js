@@ -51,11 +51,16 @@ function add(level) {
     for (let a = 1; a < m; a++) { const b = m - a; if (b >= 1 && a <= 12 && b <= 12) out.push(a + '+' + b); }
     return out;
   };
-  const correct = sums(N);
-  if (level >= 4) correct.push(String(N));
+  const diffs = (m) => {
+    const out = [];
+    for (let c = m + 1; c <= 20; c++) { const d = c - m; if (d >= 1 && d <= 12) out.push(c + '-' + d); }
+    return out;
+  };
+  const correct = sums(N).concat(diffs(N)); // mix + and - equivalents
+  if (level >= 3) correct.push(String(N)); // bare-value equivalent
   const offs = level <= 2 ? [1, 2, 3] : [1, 2];
   const wrong = [];
-  for (const k of offs) for (const m of [N - k, N + k]) if (m >= 2) wrong.push(...sums(m));
+  for (const k of offs) for (const m of [N - k, N + k]) if (m >= 2) { wrong.push(...sums(m)); wrong.push(...diffs(m)); }
   return puzzle('Add to ' + N, 'Which sums make ' + N + '?', correct, wrong);
 }
 
@@ -70,10 +75,16 @@ function sub(level) {
     for (let c = m + 1; c <= cap; c++) { const d = c - m; if (d >= 1) out.push(c + '-' + d); }
     return out;
   };
-  const correct = diffs(N);
+  const sums = (m) => {
+    const out = [];
+    for (let a = 1; a < m; a++) { const b = m - a; if (b >= 1 && a <= 12 && b <= 12) out.push(a + '+' + b); }
+    return out;
+  };
+  const correct = diffs(N).concat(sums(N)); // mix - and + equivalents
+  if (level >= 3) correct.push(String(N)); // bare-value equivalent
   const offs = level <= 2 ? [1, 2, 3] : [1, 2];
   const wrong = [];
-  for (const k of offs) for (const m of [N - k, N + k]) if (m >= 1) wrong.push(...diffs(m));
+  for (const k of offs) for (const m of [N - k, N + k]) if (m >= 1) { wrong.push(...diffs(m)); wrong.push(...sums(m)); }
   return puzzle('Equals ' + N, 'Subtract to get ' + N + '.', correct, wrong);
 }
 

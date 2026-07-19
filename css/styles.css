@@ -738,3 +738,95 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing:
   .rule-text { font-size: 16px; }
   .hud-score { font-size: 13px; padding: 4px 10px; }
 }
+
+/* ==========================================================================
+   v2 improvements: route preview, wrong-answer cue, star key, achievement
+   progress, pre-level preview, relaxed note, and the interactive tutorial.
+   ========================================================================== */
+
+/* --- #2 tap-to-move route preview + hazard highlight --- */
+.tile.route-step { border-color: var(--cyan); box-shadow: 0 4px 0 #131a3a, inset 0 0 0 3px #3fd4ff55; }
+.tile.route-dest { border-color: var(--lime); }
+.tile.route-danger { border-color: var(--coral) !important; box-shadow: 0 4px 0 #131a3a, 0 0 14px #ff547099, inset 0 0 0 3px #ff547077; animation: danger-pulse 0.7s ease infinite alternate; }
+@keyframes danger-pulse { to { box-shadow: 0 4px 0 #131a3a, 0 0 20px #ff5470cc, inset 0 0 0 4px #ff5470aa; } }
+
+/* --- #5 floating "why wrong" cue above a cell --- */
+.explain-cue { z-index: 8; pointer-events: none; overflow: visible; }
+.explain-cue span {
+  position: absolute; top: 4px; left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--coral); color: #fff;
+  font-family: var(--font-display); font-size: clamp(11px, 1.7vw, 16px);
+  white-space: nowrap; padding: 3px 11px; border-radius: 999px;
+  border: 2px solid var(--cream); box-shadow: 0 3px 8px var(--shadow);
+  animation: cue-float 1.5s ease forwards;
+}
+@keyframes cue-float {
+  0% { opacity: 0; transform: translate(-50%, -20%) scale(0.6); }
+  15% { opacity: 1; transform: translate(-50%, -60%) scale(1); }
+  70% { opacity: 1; transform: translate(-50%, -80%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -150%) scale(1); }
+}
+.hint-text.hint-oops { animation: hint-oops 0.6s ease; }
+.hint-text.hint-oops b { color: var(--coral); }
+@keyframes hint-oops { 0%, 30% { color: var(--coral); transform: scale(1.04); } 100% { transform: scale(1); } }
+
+/* --- #6 star-threshold key on the results screen --- */
+.star-key { display: flex; flex-direction: column; gap: 5px; margin: 12px auto 2px; max-width: 340px; }
+.star-tier { display: flex; align-items: center; gap: 10px; padding: 5px 12px; border-radius: 12px; background: #131a3a; border: 2px solid var(--line); }
+.star-tier.dim { opacity: 0.45; }
+.star-tier.earned { border-color: var(--gold); background: #2c2652; box-shadow: 0 0 0 2px #ffc93344; }
+.star-tier .st-stars { display: flex; }
+.star-tier .st-stars svg { width: 18px; height: 18px; }
+.star-tier .st-label { flex: 1; text-align: left; font-size: 13px; color: var(--cream-dim); font-weight: 700; }
+.star-tier.earned .st-label { color: var(--cream); }
+.star-tier .st-you { font-family: var(--font-display); color: var(--gold); font-size: 13px; }
+
+/* --- #7 achievement progress bar + section counts --- */
+.prog-bar { width: 82%; height: 7px; border-radius: 4px; background: #131a3a; overflow: hidden; margin-top: 2px; }
+.prog-bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--amber)); border-radius: 4px; }
+.cat-count { font-size: 12px; color: var(--cream-dim); background: #131a3a; border-radius: 999px; padding: 1px 9px; margin-left: 6px; font-family: var(--font-body); font-weight: 800; }
+
+/* --- #8 pre-level preview card --- */
+.level-preview .preview-kicker { font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--cyan); font-weight: 900; }
+.preview-rows { display: flex; flex-direction: column; gap: 9px; margin: 14px 0 10px; text-align: left; }
+.preview-row { display: flex; align-items: center; gap: 12px; background: #131a3a; border: 2px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: clamp(13px, 1.7vw, 15px); }
+.preview-row b { color: var(--cyan); }
+.pv-ico { width: 34px; height: 34px; flex: none; display: flex; align-items: center; justify-content: center; }
+.pv-ico svg { width: 100%; height: 100%; }
+.preview-std { margin: 0 auto 2px; }
+
+/* --- #10 settings relaxed-mode note --- */
+.setting-note { font-size: 11.5px; color: var(--cream-dim); text-align: center; margin: -4px 4px 4px; line-height: 1.35; }
+
+/* --- #1 interactive tutorial --- */
+.screen-tutorial { justify-content: flex-start; gap: 10px; }
+.tut-coach { display: flex; align-items: flex-start; gap: 12px; width: 100%; max-width: 780px; margin-top: 4px; }
+.tut-face { width: clamp(54px, 9vw, 82px); flex: none; }
+.tut-face svg { width: 100%; height: auto; }
+.tut-bubble { flex: 1; background: linear-gradient(#2a346e, #1e2752); border: 3px solid var(--gold); border-radius: 18px; padding: 12px 16px; position: relative; box-shadow: 0 6px 16px var(--shadow); }
+.tut-bubble::before { content: ""; position: absolute; left: -13px; top: 22px; border: 8px solid transparent; border-right-color: var(--gold); }
+.tut-text { margin: 0 0 10px; font-size: clamp(14px, 2vw, 18px); font-weight: 800; color: var(--cream); line-height: 1.35; min-height: 2.4em; }
+.tut-actions { display: flex; gap: 10px; justify-content: flex-end; }
+.tut-actions .tut-skip { font-size: 13px; padding: 8px 16px; }
+.tut-mid { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; flex: 1; min-height: 0; }
+.tut-hearts { display: flex; gap: 5px; }
+.tut-hearts svg { width: 28px; height: 28px; filter: drop-shadow(0 2px 3px var(--shadow)); }
+.tut-grid { grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(3, 1fr); width: min(74vw, 52vh, 640px); aspect-ratio: 5 / 3; }
+.tut-entities .entity { width: calc(100% / 5); height: calc(100% / 3); }
+.tut-controls { display: flex; align-items: center; gap: 22px; }
+.tut-controls .dpad { display: grid; grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(3, 44px); gap: 4px; }
+.tut-controls .dpad button { appearance: none; border: 3px solid var(--line); background: #202a58; color: var(--cream); border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 0 #101736; }
+.tut-controls .dpad button:active { transform: translateY(2px); box-shadow: none; background: #2c3775; }
+.tut-controls .dpad button svg { width: 22px; height: 22px; }
+.tut-controls .d-up { grid-area: 1 / 2; } .tut-controls .d-left { grid-area: 2 / 1; }
+.tut-controls .d-right { grid-area: 2 / 3; } .tut-controls .d-down { grid-area: 3 / 2; }
+.tut-controls .tut-munch { appearance: none; width: 66px; height: 66px; border-radius: 50%; border: 3px solid var(--lime-dark); background: linear-gradient(#a4f01c, #84d200); cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 0 #4d8a00; color: #163000; }
+.tut-controls .tut-munch svg { width: 36px; height: 36px; }
+.tut-controls .tut-munch:active { transform: translateY(3px); box-shadow: none; }
+.tut-stars { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 12px; pointer-events: none; z-index: 9; }
+.tut-stars .star-slot { animation: star-land 0.5s cubic-bezier(0.34, 1.5, 0.64, 1) both; }
+.tut-stars .star-slot:nth-child(2) { animation-delay: 0.25s; }
+.tut-stars .star-slot:nth-child(3) { animation-delay: 0.5s; }
+.tut-stars .star-slot svg { width: clamp(42px, 8vw, 70px); height: clamp(42px, 8vw, 70px); filter: drop-shadow(0 4px 8px var(--shadow)); }
+@media (max-width: 700px) { .tut-coach { max-width: 96vw; } .tut-controls { gap: 14px; } }

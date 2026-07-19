@@ -10,19 +10,79 @@ import { el } from './ui.js';
 
 const COLS = 6, ROWS = 5;
 
-// Troggle pressure curve per grade band and level.
-function difficulty(gradeIndex, level) {
-  if (gradeIndex === 0 && level === 1) {
-    return { maxOnBoard: 0, stepMs: 999999, spawnEveryMs: 999999, firstSpawnMs: 999999, types: [] };
+const NO_TROGGLES = { maxOnBoard: 0, stepMs: 999999, spawnEveryMs: 999999, firstSpawnMs: 999999, types: [], graceMs: 0 };
+
+// Shorter rounds for the youngest players: cap how many correct tiles a beginner
+// level asks for, so a first-time Kindergartner isn't hunting 10 targets. Surplus
+// correct tiles become copies of an existing (already-valid) wrong tile, keeping
+// the 30-tile grid and every tile provably correct/incorrect.
+function trimBeginnerTargets(puzzle, gradeId, level) {
+  const cap = (gradeId === 'K' && level <= 2) ? 4
+            : (gradeId === 'K' || (gradeId === '1' && level === 1)) ? 6
+            : Infinity;
+  if (cap === Infinity) return puzzle;
+  const correct = puzzle.tiles.filter(t => t.correct);
+  if (correct.length <= cap) return puzzle;
+  const wrong = puzzle.tiles.filter(t => !t.correct);
+  if (!wrong.length) return puzzle;
+  let surplus = correct.length - cap;
+  for (let i = puzzle.tiles.length - 1; i >= 0 && surplus > 0; i--) {
+    if (puzzle.tiles[i].correct) {
+      const donor = wrong[(Math.random() * wrong.length) | 0];
+      puzzle.tiles[i] = { text: donor.text, correct: false };
+      surplus--;
+    }
   }
+  return puzzle;
+}
+
+// If a tile is a single arithmetic expression, return "expr = value" (e.g. "3+4 = 7")
+// so a wrong munch can show WHY it's wrong. Returns null for non-expression tiles.
+function explainExpr(text) {
+  const m = String(text).match(/^(\d+)([+\-×÷])(\d+)$/);
+  if (!m) return null;
+  const a = +m[1], b = +m[3];
+  let v;
+  if (m[2] === '+') v = a + b;
+  else if (m[2] === '-') v = a - b;
+  else if (m[2] === '×') v = a * b;
+  else if (m[2] === '÷') v = (b !== 0 && a % b === 0) ? a / b : null;
+  return (v === null || v === undefined) ? null : `${text} = ${v}`;
+}
+
+// Troggle pressure curve per grade band and level. `relaxed` removes Troggles entirely.
+function difficulty(gradeIndex, level, relaxed) {
+  if (relaxed) return { ...NO_TROGGLES };
+  if (gradeIndex === 0 && level === 1) return { ...NO_TROGGLES };
   const types = ['bashful', 'reggie'];
   if (gradeIndex >= 2) types.push('worker');
   if (gradeIndex >= 3 || (gradeIndex === 2 && level >= 4)) types.push('smartie');
   const maxOnBoard = Math.min(3, 1 + (level >= 3 ? 1 : 0) + (level >= 5 && gradeIndex >= 2 ? 1 : 0));
-  const stepMs = Math.max(420, 980 - gradeIndex * 70 - level * 55);
-  const spawnEveryMs = Math.max(4800, 9500 - level * 900 - gradeIndex * 300);
-  const firstSpawnMs = Math.max(2600, 6200 - gradeIndex * 550 - level * 250);
-  return { maxOnBoard, stepMs, spawnEveryMs, firstSpawnMs, types };
+  let stepMs = Math.max(420, 980 - gradeIndex * 70 - level * 55);
+  let spawnEveryMs = Math.max(4800, 9500 - level * 900 - gradeIndex * 300);
+  let firstSpawnMs = Math.max(2600, 6200 - gradeIndex * 550 - level * 250);
+  let graceMs = 0;   // start-of-level collision protection
+
+  // Grade 3, Level 1 is the first big jump in difficulty — ease players in:
+  // one slow Bashful, appearing late, after a generous grace window.
+  if (gradeIndex === 3 && level === 1) {
+    return { maxOnBoard: 1, stepMs: 900, spawnEveryMs: 9000, firstSpawnMs: 7000, graceMs: 2500, types: ['bashful'] };
+  }
+  return { maxOnBoard, stepMs, spawnEveryMs, firstSpawnMs, types, graceMs };
+}
+
+// A short, kid-facing summary of a level's Troggle pressure — used by the
+// pre-level preview card. Reflects the current relaxed-mode setting.
+export function levelBrief(gradeId, level) {
+  const gi = GRADES.findIndex(g => g.id === gradeId);
+  const relaxed = !!save.loadSave().settings.relaxed;
+  const d = difficulty(gi, level, relaxed);
+  let enemy;
+  if (d.maxOnBoard === 0) enemy = relaxed ? 'Relaxed mode — no Troggles!' : 'No Troggles here — just munch!';
+  else if (d.maxOnBoard === 1) enemy = 'One Troggle roams — keep moving.';
+  else if (d.maxOnBoard === 2) enemy = 'Two Troggles about — plan your path.';
+  else enemy = 'Lots of Troggles — stay sharp!';
+  return { enemy, hasTroggles: d.maxOnBoard > 0 };
 }
 
 export function startGame({ grade, topic, level, onExit, onWin, onLose }) {
@@ -30,8 +90,9 @@ export function startGame({ grade, topic, level, onExit, onWin, onLose }) {
   app.innerHTML = '';
 
   const gradeIndex = GRADES.findIndex(g => g.id === grade.id);
-  const puzzle = generatePuzzle(topic.id, level);
-  const diff = difficulty(gradeIndex, level);
+  const puzzle = trimBeginnerTargets(generatePuzzle(topic.id, level), grade.id, level);
+  const relaxed = !!save.loadSave().settings.relaxed;
+  const diff = difficulty(gradeIndex, level, relaxed);
   const skin = save.loadSave().player.skin;
   const narrate = ['K', '1', '2'].includes(grade.id);   // read the goal aloud for developing readers
   const showSpeaker = narrate && !isVoiceMuted();        // hide the replay button when a grown-up muted narration
@@ -49,6 +110,8 @@ export function startGame({ grade, topic, level, onExit, onWin, onLose }) {
   let troggles = [];                  // { type, r, c, dir, el, stepAcc, steps, lifeSteps }
   let walkQueue = [];                 // queued cells for tap-to-move
   let walkTimer = null;
+  let pendingTarget = null;           // tile awaiting a confirm tap (risky route preview)
+  let previewCells = [];              // cells currently highlighted as a route preview
   let logicTimer = null;
   let lastTs = 0;
   let spawnAcc = 0;
@@ -165,6 +228,15 @@ export function startGame({ grade, topic, level, onExit, onWin, onLose }) {
     return String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   }
 
+  // Floating coral cue above a cell, e.g. "3+4 = 7", on a wrong munch.
+  function showExplain(r, c, text) {
+    const cue = el(`<div class="entity explain-cue"><span></span></div>`);
+    cue.querySelector('span').textContent = text;
+    cue.style.transform = `translate(${c * 100}%, ${r * 100}%)`;
+    entityLayer.appendChild(cue);
+    setTimeout(() => cue.remove(), 1500);
+  }
+
   // ---------- countdown ----------
   const countOverlay = el(`<div class="overlay" style="position:absolute;inset:0;background:rgba(8,11,30,0.45);border-radius:18px;"><div class="countdown-num">3</div></div>`);
   screen.querySelector('.game-arena').appendChild(countOverlay);
@@ -189,6 +261,7 @@ export function startGame({ grade, topic, level, onExit, onWin, onLose }) {
         state = 'play';
         startedAt = performance.now();
         lastTs = performance.now();
+        if (diff.graceMs) invulnUntil = performance.now() + diff.graceMs;   // brief start-of-level protection
         startMusic(level === 5 ? 'boss' : 'game');
         logicTimer = setInterval(tick, 100);
         if (narrate) speakRule(puzzle.rule);   // read the goal aloud once play starts
@@ -199,7 +272,7 @@ export function startGame({ grade, topic, level, onExit, onWin, onLose }) {
   // ---------- input ----------
   function tryMove(dr, dc, fromTap = false) {
     if (state !== 'play') return;
-    if (!fromTap) clearWalk();
+    if (!fromTap) { clearWalk(); clearPreview(); }
     const nr = muncher.r + dr, nc = muncher.c + dc;
     if (nr < 0 || nr >= ROWS || nc < 0 || nc >= COLS) return;
     muncher.r = nr; muncher.c = nc;
@@ -211,6 +284,7 @@ export function startGame({ grade, topic, level, onExit, onWin, onLose }) {
   function munch() {
     if (state !== 'play') return;
     clearWalk();
+    clearPreview();
     doMunch();
   }
 
@@ -250,20 +324,47 @@ export function startGame({ grade, topic, level, onExit, onWin, onLose }) {
       wrongThisLevel++;
       bump('wrongMunches');
       stats().currentStreak = 0;
-      hintEl.innerHTML = `Oops! <b>${escapeHtml(t.text)}</b> is not right. ${escapeHtml(puzzle.hint)}`;
+      const expl = explainExpr(t.text);
+      showExplain(t.r, t.c, expl || 'Not this one!');
+      hintEl.innerHTML = `Oops! We need <b>${escapeHtml(puzzle.rule)}</b>. ${expl ? escapeHtml(expl) + '.' : escapeHtml(puzzle.hint)}`;
+      hintEl.classList.remove('hint-oops'); void hintEl.offsetWidth; hintEl.classList.add('hint-oops');
       loseHeart('wrong');
     }
   }
 
-  function onTileTap(t) {
-    if (state !== 'play') return;
-    playSfx('ui-click');
-    // Walk a simple L path (rows then columns), munch on arrival.
-    clearWalk();
+  const tileElAt = (r, c) => tileEls[r * COLS + c];
+  const nearTroggle = (cell) => troggles.some(tr => Math.abs(tr.r - cell.r) + Math.abs(tr.c - cell.c) <= 1);
+
+  function buildPath(t) {
     const path = [];
     let r = muncher.r, c = muncher.c;
     while (r !== t.r) { r += Math.sign(t.r - r); path.push({ r, c }); }
     while (c !== t.c) { c += Math.sign(t.c - c); path.push({ r, c }); }
+    return path;
+  }
+
+  // Tap once to walk a safe route straight away. If the route runs onto or beside
+  // a Troggle, the first tap instead PREVIEWS it (route dots + red danger cells)
+  // and waits; a second tap on the same tile confirms the risky move.
+  function onTileTap(t) {
+    if (state !== 'play') return;
+    const confirming = pendingTarget === t;
+    clearPreview();
+    clearWalk();
+    const path = buildPath(t);
+    if (!path.length) { playSfx('ui-click'); doMunch(); return; }
+    const risky = path.some(nearTroggle);
+    if (confirming || !risky) {
+      playSfx('ui-click');
+      walkPath(path);
+      return;
+    }
+    playSfx('ui-select');
+    showPreview(path);
+    pendingTarget = t;
+  }
+
+  function walkPath(path) {
     walkQueue = path;
     if (!walkQueue.length) { doMunch(); return; }
     walkTimer = setInterval(() => {
@@ -276,6 +377,26 @@ export function startGame({ grade, topic, level, onExit, onWin, onLose }) {
       checkCollision();
       if (!walkQueue.length) { clearWalk(); doMunch(); }
     }, 150);
+  }
+
+  function showPreview(path) {
+    previewCells = path.slice();
+    path.forEach((cell, i) => {
+      const te = tileElAt(cell.r, cell.c);
+      if (!te) return;
+      te.classList.add('route-step');
+      if (nearTroggle(cell)) te.classList.add('route-danger');
+      if (i === path.length - 1) te.classList.add('route-dest');
+    });
+  }
+
+  function clearPreview() {
+    for (const cell of previewCells) {
+      const te = tileElAt(cell.r, cell.c);
+      if (te) te.classList.remove('route-step', 'route-danger', 'route-dest');
+    }
+    previewCells = [];
+    pendingTarget = null;
   }
 
   function clearWalk() {

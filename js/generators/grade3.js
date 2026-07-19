@@ -60,10 +60,14 @@ function multiply(level) {
   const cands = [...map.entries()].filter(([, arr]) => arr.length >= 2).map(([p]) => p);
   const N = pick(cands);
   const correct = map.get(N).slice();
-  if (level >= 4) correct.push(String(N));
+  if (level >= 4) correct.push(String(N)); // bare-value equivalent
+  for (let d = 2; d <= 12; d++) { const n = N * d; const s = n + '÷' + d; if (n <= 100 && s.length <= 7) correct.push(s); } // division equivalents
   const wrong = [];
   const near = Math.max(2, Math.round(N * 0.15));
-  for (const [p, arr] of map) if (p !== N && Math.abs(p - N) <= near) wrong.push(...arr);
+  for (const [p, arr] of map) if (p !== N && Math.abs(p - N) <= near) {
+    wrong.push(...arr);
+    for (let d = 2; d <= 12; d++) { const n = p * d; const s = n + '÷' + d; if (n <= 100 && s.length <= 7) wrong.push(s); } // near-miss quotients
+  }
   for (const s of map.get(N)) { const [a, b] = s.split('×').map(Number); wrong.push(a + '+' + b); } // added-instead trap
   return puzzle('Equals ' + N, 'Multiply the two numbers.', correct, wrong);
 }
@@ -78,9 +82,15 @@ function division(level) {
     for (let d = 2; d <= dmax; d++) { const n = q * d; if (n <= 100) out.push(n + '÷' + d); }
     return out;
   };
-  const correct = quo(N);
+  const times = (v) => {
+    const out = [];
+    for (let a = 1; a <= v; a++) { if (v % a === 0) { const b = v / a; if (a <= b) out.push(a + '×' + b); } }
+    return out;
+  };
+  const correct = quo(N).concat(times(N)); // mix ÷ and × equivalents
+  if (level >= 3) correct.push(String(N)); // bare-value equivalent
   const wrong = [];
-  for (const off of [-2, -1, 1, 2]) { const q = N + off; if (q >= 1) wrong.push(...quo(q)); }
+  for (const off of [-2, -1, 1, 2]) { const q = N + off; if (q >= 1) { wrong.push(...quo(q)); wrong.push(...times(q)); } }
   return puzzle('Equals ' + N, 'Divide to make ' + N + '.', correct, wrong);
 }
 
@@ -117,10 +127,14 @@ function area(level) {
   const cands = [...map.entries()].filter(([, arr]) => arr.length >= 2).map(([p]) => p);
   const A = pick(cands);
   const correct = map.get(A).slice();
+  for (let d = 2; d <= 12; d++) { const n = A * d; const s = n + '÷' + d; if (n <= 99 && s.length <= 7) correct.push(s); } // division equivalents
   const wrong = [];
   for (const s of map.get(A)) { const [a, b] = s.split('×').map(Number); wrong.push(a + '+' + b); } // perimeter/sum confusion
   const near = Math.max(2, Math.round(A * 0.12));
-  for (const [p, arr] of map) if (p !== A && Math.abs(p - A) <= near) wrong.push(...arr);
+  for (const [p, arr] of map) if (p !== A && Math.abs(p - A) <= near) {
+    wrong.push(...arr);
+    for (let d = 2; d <= 12; d++) { const n = p * d; const s = n + '÷' + d; if (n <= 99 && s.length <= 7) wrong.push(s); } // near-miss quotients
+  }
   return puzzle('Area is ' + A, 'Area = length × width.', uniq(correct), uniq(wrong));
 }
 
